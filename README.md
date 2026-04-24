@@ -55,6 +55,11 @@ Exemplo:
 http://localhost:8000/?rest_route=/custom/v1/usuarios
 💻 Frontend
 
+Subir o Docker na pasta raiz do projeto:
+
+docker compose up
+
+
 Rodar dentro da pasta:
 
 cd frontend
