@@ -1,20 +1,38 @@
 services:
-  db:
-    image: mysql:5.7
-    restart: always
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: wordpress
-
   wordpress:
-    build: .
-    restart: always
+    image: wordpress:latest
+    container_name: projeto-wordpress
     ports:
       - "8000:80"
     environment:
-      WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_USER: root
-      WORDPRESS_DB_PASSWORD: root
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
       WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - ./backend/wordpress/wp-content/plugins:/var/www/html/wp-content/plugins
     depends_on:
       - db
+
+  db:
+    image: mysql:5.7
+    container_name: projeto-db
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: projeto-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - wordpress
+
+volumes:
+  db_data:

@@ -1,44 +1,48 @@
-# 🚀 CRUD de Usuários - Nuxt + WordPress REST API
+# 🚀 CRUD de Usuários - Nuxt + WordPress REST API (Docker)
 
 Projeto desenvolvido como teste técnico utilizando:
 
-- Frontend: Nuxt 3 + Vue 3 + Pinia
-- Backend: WordPress (Custom REST API Plugin)
-- Banco: MySQL
-- Docker: Ambiente completo com docker-compose
+- Frontend: Nuxt 4 + Vue 3 + Pinia  
+- Backend: WordPress (REST API customizada)  
+- Banco: MySQL  
+- Docker: Execução completa via docker-compose  
 
 ---
 
 ## 📌 Funcionalidades
 
-- ✅ Cadastro de usuários
-- ✅ Listagem de usuários
-- ✅ Edição de usuários
-- ✅ Exclusão de usuários
-- ✅ Upload de imagem (base64)
-- ✅ Máscara de CPF
-- ✅ Responsividade (Desktop + Mobile)
-- ✅ Integração completa com WordPress REST API
+- ✅ Cadastro de usuários  
+- ✅ Listagem de usuários  
+- ✅ Edição de usuários  
+- ✅ Exclusão de usuários  
+- ✅ Upload de imagem (base64)  
+- ✅ Máscara de CPF  
+- ✅ Interface responsiva  
+- ✅ Integração completa com API WordPress  
 
 ---
 
 ## 🧱 Estrutura do Projeto
 
 
-/backend → WordPress + Plugin customizado
-/frontend → Nuxt (Vue + Pinia)
-docker-compose.yml → sobe tudo com 1 comando
+/backend → Plugin WordPress (API)
+/frontend → Aplicação Nuxt
+/docker-compose.yml → Orquestração completa
 
 
 ---
 
-## ⚙️ Configuração do Ambiente
+## ⚙️ Como executar o projeto (IMPORTANTE)
 
-### 🔥 Subir projeto com Docker
+👉 O projeto roda **100% via Docker**
+
+### 🔥 Subir tudo com 1 comando
 
 ```bash
-docker compose up -d
+docker compose up --build
 🌐 Acessos
+💻 Frontend
+http://localhost:3000
 🔐 WordPress Admin
 URL: http://localhost:8000/wp-admin
 Usuário: admin
@@ -53,34 +57,11 @@ DELETE /?rest_route=/custom/v1/usuarios/{id}
 Exemplo:
 
 http://localhost:8000/?rest_route=/custom/v1/usuarios
-💻 Frontend
-
-Subir o Docker na pasta raiz do projeto:
-
-docker compose up
-
-
-Rodar dentro da pasta:
-
-cd frontend
-yarn install
-yarn dev
-
-Acesse:
-
-http://localhost:3000
-
-(ou a porta aleatória que o Nuxt indicar)
-
 🧠 Decisões Técnicas
-🔹 WordPress como backend
-
-Foi criado um plugin customizado:
-
+🔹 Backend (WordPress)
+Plugin customizado:
 wp-content/plugins/usuarios-api.php
-
-Com endpoints REST utilizando:
-
+Endpoints criados manualmente com:
 register_rest_route(...)
 🔹 Banco de dados
 
@@ -99,47 +80,48 @@ data_nascimento
 imagem (LONGTEXT)
 created_at
 🔹 Upload de imagem
-Imagem convertida para Base64 no frontend
-Enviada via JSON para a API
+Convertida para base64 no frontend
+Enviada via JSON
 Armazenada no banco como LONGTEXT
 
-⚠️ Observação importante:
+⚠️ Observação:
 
-Não foi aplicada sanitização no campo imagem para evitar quebra do base64
+Não foi aplicada sanitização no campo imagem para não corromper o base64
 🔹 Frontend (Nuxt + Pinia)
-Gerenciamento de estado com Pinia
-Consumo da API via fetch
-Estrutura baseada em páginas:
-/ → dashboard (listagem)
-/cadastro → criar usuário
-/editar/[id] → editar usuário
+
+Rotas:
+
+/ → Dashboard (listagem)
+/cadastro → Criar usuário
+/editar/[id] → Editar usuário
 🔹 Máscara de CPF
 
-Aplicada automaticamente no input:
+Formato aplicado automaticamente:
 
 000.000.000-00
 🐳 Docker
 
-Projeto preparado para rodar com:
+Serviços utilizados:
+
+WordPress
+MySQL
+Frontend (Node + Nuxt)
+
+👉 Todo o ambiente sobe com:
 
 docker compose up
-
-Containers utilizados:
-
-wordpress
-mysql
 🧪 Testes realizados
 ✔ CRUD completo funcionando
 ✔ Upload e exibição de imagem
 ✔ Persistência no banco
-✔ Integração frontend/backend
+✔ Comunicação frontend/backend
 ✔ Rotas dinâmicas no Nuxt
-✔ Responsividade (desktop/mobile)
+✔ Execução via Docker
 📌 Observações
 Não foi implementado autenticação (opcional no teste)
-Foco em clareza, organização e funcionamento completo
-Estrutura preparada para fácil evolução
+Projeto focado em clareza, organização e funcionamento completo
+Estrutura preparada para evolução futura
 👨‍💻 Autor
 
 Raphael Casarini
-https://github.com/Raphaeasar
+https://github.com/Raphaesar92
