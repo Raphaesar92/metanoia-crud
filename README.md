@@ -103,6 +103,7 @@ Formato aplicado automaticamente:
 
 Serviços utilizados:
 
+
 WordPress
 MySQL
 Frontend (Node + Nuxt)

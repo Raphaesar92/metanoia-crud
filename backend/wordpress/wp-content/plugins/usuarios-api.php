@@ -84,6 +84,7 @@ function usuarios_listar()
 
 function usuarios_buscar($request)
 {
+    
     global $wpdb;
 
     $id = intval($request['id']);
